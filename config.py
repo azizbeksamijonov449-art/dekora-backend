@@ -23,6 +23,10 @@ class Settings:
     uzum_service_id: str
     paynet_service_id: str
     cors_origins: list[str]
+    payment_card_number: str
+    payment_card_holder: str
+    admin_telegram_username: str
+    admin_secret: str
 
 
 def get_settings() -> Settings:
@@ -45,4 +49,8 @@ def get_settings() -> Settings:
         uzum_service_id=os.getenv("UZUM_SERVICE_ID", "").strip(),
         paynet_service_id=os.getenv("PAYNET_SERVICE_ID", "").strip(),
         cors_origins=origins,
+        payment_card_number=os.getenv("PAYMENT_CARD_NUMBER", "").strip(),
+        payment_card_holder=os.getenv("PAYMENT_CARD_HOLDER", "").strip(),
+        admin_telegram_username=os.getenv("ADMIN_TELEGRAM_USERNAME", "").strip().lstrip("@"),
+        admin_secret=os.getenv("ADMIN_SECRET", "").strip(),
     )
